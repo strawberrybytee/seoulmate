@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f8f3ef">
+  <title>SEOULMATE</title>
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- MAIN MENU -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-content">
+      <p class="eyebrow">YOUR SEOUL, YOUR STORY</p>
+      <h1>SEOULMATE<span>♡</span></h1>
+      <p class="subtitle">a little world waiting for you.</p>
+
+      <button id="btn-open-creator" class="btn btn-primary">
+        create your character
+      </button>
+
+      <button id="btn-enter-game" class="btn btn-glass">
+        continue journey
+      </button>
+
+      <button id="btn-open-settings-menu" class="btn btn-glass">
+        settings
+      </button>
+
+      <p class="menu-footer">made for dreamers ♡</p>
+    </div>
+  </section>
+
+  <!-- CHARACTER CREATOR -->
+  <section id="screen-creator" class="screen">
+    <div class="creator-container">
+      <header class="section-header">
+        <button id="btn-creator-back" class="btn btn-glass">← back</button>
+        <h2>create your character</h2>
+      </header>
+
+      <input
+        id="creator-name-input"
+        class="name-input"
+        type="text"
+        maxlength="14"
+        placeholder="your nickname"
+      >
+
+      <div class="gender-toggle">
+        <button class="toggle-btn active" data-gender="female">female</button>
+        <button class="toggle-btn" data-gender="male">male</button>
+      </div>
+
+      <div id="creator-preview" class="creator-preview"></div>
+
+      <div id="creator-tabs" class="creator-tabs">
+        <button class="tab-btn active" data-slot="face">face</button>
+        <button class="tab-btn" data-slot="hair">hair</button>
+        <button class="tab-btn" data-slot="hijab" id="tab-hijab">hijab</button>
+        <button class="tab-btn" data-slot="top">top</button>
+        <button class="tab-btn" data-slot="bottom">bottom</button>
+        <button class="tab-btn" data-slot="outerwear">outerwear</button>
+        <button class="tab-btn" data-slot="shoes">shoes</button>
+        <button class="tab-btn" data-slot="accessory">accessory</button>
+        <button class="tab-btn" data-slot="bag">bag</button>
+        <button class="tab-btn" data-slot="eyewear">eyewear</button>
+      </div>
+
+      <div id="creator-options" class="creator-options"></div>
+
+      <button id="btn-save-character" class="btn btn-primary">
+        save & enter seoul
+      </button>
+    </div>
+  </section>
+
+  <!-- GAME WORLD -->
+  <section id="screen-world" class="screen">
+
+    <header class="game-header">
+      <div class="hud-player" id="hud-profile-btn">
+        <div id="hud-avatar-mini"></div>
+        <span id="hud-player-name">Guest</span>
+      </div>
+
+      <div class="hud-info">
+        <span id="hud-zone-name">Seongsu Main St.</span>
+        <span>₩ <span id="hud-coins">2500</span></span>
+      </div>
+    </header>
+
+    <div id="game-world">
+      <canvas id="world-canvas" width="1400" height="820"></canvas>
+    </div>
+
+    <div class="world-toolbar">
+      <button id="btn-hud-shop" class="btn">shop</button>
+      <button id="btn-hud-inventory" class="btn">closet</button>
+      <button id="btn-hud-chat" class="btn">chat</button>
+      <button id="btn-hud-friends" class="btn">friends</button>
+      <button id="btn-hud-menu" class="btn">menu</button>
+    </div>
+
+    <button id="btn-interact" class="btn btn-primary hidden">
+      <span id="interact-label">interact</span>
+    </button>
+
+    <div class="touch-controls">
+      <div id="joystick-zone">
+        <div id="joystick-knob"></div>
+      </div>
+
+      <button id="btn-touch-action" class="btn btn-primary">
+        interact
+      </button>
+    </div>
+
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-window">
+      <header class="modal-header">
+        <h3 id="modal-title">Menu</h3>
+        <button id="btn-modal-close" class="btn btn-glass">✕</button>
+      </header>
+
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+</main>
+
+<script type="module" src="./src/js/ui.js"></script>
+
+</body>
+</html>
